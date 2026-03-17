@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2M Estética | Beleza e Bem-Estar</title>
+  <meta name="description" content="Clínica de Estética 2M — Tratamentos faciais e corporais com tecnologia avançada. Realce sua beleza natural com nossos especialistas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="logo">
+        <span class="logo-icon">✧</span>
+        <span class="logo-text">2M <em>Estética</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#sobre" class="nav-link">A Clínica</a>
+        <a href="#tratamentos" class="nav-link">Tratamentos</a>
+        <a href="#diferenciais" class="nav-link">Por que a 2M?</a>
+        <a href="#profissionais" class="nav-link">Profissionais</a>
+        <a href="#depoimentos" class="nav-link">Resultados</a>
+        <a href="#contato" class="nav-btn">Agendar Avaliação</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag fade-up">Estética Avançada</span>
+      <h1 class="hero-title fade-up">
+        Realce a sua<br/>
+        <span class="gradient-text">Beleza Natural</span>
+      </h1>
+      <p class="hero-subtitle fade-up">
+        Tratamentos personalizados, tecnologia de ponta e uma experiência única de cuidado. Descubra a melhor versão de você mesma na 2M Estética.
+      </p>
+      <div class="hero-actions fade-up">
+        <a href="#contato" class="btn-primary">Agendar Avaliação Gratutia</a>
+        <a href="#tratamentos" class="btn-outline">Ver Tratamentos</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Descubra</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- SOBRE NÓS -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+        <div class="sobre-visual">
+          <div class="sobre-img-wrapper">
+            <div class="img-placeholder sobre-img-main">
+              <div class="placeholder-icon">✨</div>
+            </div>
+            <div class="sobre-badge">
+              <span class="badge-num">+10k</span>
+              <span class="badge-label">Vidas Transformadas</span>
+            </div>
+          </div>
+        </div>
+        <div class="sobre-text reveal">
+          <span class="section-tag">A Nossa Essência</span>
+          <h2 class="section-title">Muito mais que Estética,<br/><span class="gradient-text">Cuidado Integral</span></h2>
+          <p class="sobre-desc">A <strong>2M Estética</strong> nasceu do desejo de proporcionar resultados reais e duradouros, elevando a autoestima dos nossos pacientes de forma segura e humanizada. Acreditamos que a beleza está na sua essência, e o nosso papel é apenas iluminá-la.</p>
+          <p class="sobre-desc">Em um ambiente desenhado para o seu relaxamento, combinamos protocolos exclusivos com equipamentos de última geração aprovados pela Anvisa, para entregar o padrão ouro em estética facial e corporal.</p>
+          
+          <div class="sobre-list">
+            <div class="list-item">
+              <span class="check-icon">✓</span> Atendimento personalizado e exclusivo
+            </div>
+            <div class="list-item">
+              <span class="check-icon">✓</span> Produtos de alta performance
+            </div>
+            <div class="list-item">
+              <span class="check-icon">✓</span> Acompanhamento contínuo dos resultados
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRATAMENTOS -->
+  <section class="tratamentos" id="tratamentos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Nossos Tratamentos</span>
+        <h2 class="section-title">Protocolos Exclusivos<br/><span class="gradient-text">para o Seu Corpo e Rosto</span></h2>
+        <p class="section-subtitle">Soluções estéticas de alta tecnologia planejadas sob medida para as suas necessidades.</p>
+      </div>
+      
+      <div class="tratamentos-filter reveal" data-delay="100">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="facial">Facial</button>
+        <button class="filter-btn" data-filter="corporal">Corporal</button>
+        <button class="filter-btn" data-filter="laser">Laser & Tecnologias</button>
+      </div>
+
+      <div class="tratamentos-grid">
+        
+        <!-- Harmonização -->
+        <div class="tratamento-card reveal facial laser" data-delay="0">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #f8e6e5, #eacbd2);">
+            <div class="card-icon">💆‍♀️</div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Estética Facial</span>
+            <h3>Harmonização Facial</h3>
+            <p>Ajustes sutis com ácido hialurônico e toxina botulínica para valorizar seus traços com naturalidade.</p>
+          </div>
+        </div>
+
+        <!-- Ultraformer -->
+        <div class="tratamento-card reveal facial corporal laser" data-delay="100">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #f0e4db, #d8ac9b);">
+            <div class="card-icon">⚡</div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Tecnologia Avançada</span>
+            <h3>Ultrassom Microfocado</h3>
+            <p>Efeito lifting não cirúrgico. Estimula a produção de colágeno, reduzindo a flacidez e melhorando o contorno.</p>
+          </div>
+        </div>
+
+        <!-- Criolipose -->
+        <div class="tratamento-card reveal corporal" data-delay="200">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #e5eff8, #b6d4ea);">
+            <div class="card-icon">❄️</div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Estética Corporal</span>
+            <h3>Criolipólise Avançada</h3>
+            <p>Eliminação de gordura localizada através do congelamento das células adiposas com segurança e eficácia.</p>
+          </div>
+        </div>
+
+        <!-- Peeling -->
+        <div class="tratamento-card reveal facial" data-delay="0">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #fef4e8, #efc8b1);">
+            <div class="card-icon">🧴</div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Renovação</span>
+            <h3>Peeling Químico & Laser</h3>
+            <p>Renovação celular profunda para tratar manchas, cicatrizes de acne, poros dilatados e textura da pele.</p>
+          </div>
+        </div>
+
+        <!-- Drenagem -->
+        <div class="tratamento-card reveal corporal" data-delay="100">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #eaf5e5, #abcba4);">
+            <div class="card-icon">🌿</div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Estética Corporal</span>
+            <h3>Método Renata França</h3>
+            <p>Drenagem linfática e massagem modeladora que reduzem o inchaço e afinam a silhueta desde a primeira sessão.</p>
+          </div>
+        </div>
+
+        <!-- Depilação a Laser -->
+        <div class="tratamento-card reveal laser" data-delay="200">
+          <div class="card-img-placeholder" style="background: linear-gradient(135deg, #f3e5f5, #ce93d8);">
+            <div class="card-icon">✨</div>
+          </div>
+          <div class="card-content">
+            <span class="card-category">Laser</span>
+            <h3>Depilação a Laser</h3>
+            <p>Tecnologia indolor, rápida e eficaz para todos os tons de pele. Pele lisa e livre de pelos para sempre.</p>
+          </div>
+        </div>
+
+      </div>
+      <div class="text-center" style="margin-top: 50px;">
+        <a href="#contato" class="btn-outline" style="color: var(--text-dark); border-color: rgba(0,0,0,0.2);">Quero conhecer outros protocolos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="diferenciais" id="diferenciais">
+    <div class="diferenciais-bg"></div>
+    <div class="container">
+      <div class="diferenciais-flex">
+        <div class="diferenciais-header reveal">
+          <span class="section-tag" style="background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.3); color: #fff;">O Padrão 2M</span>
+          <h2 class="section-title" style="color: #fff;">Por que escolher a<br><span class="gradient-light">2M Estética?</span></h2>
+          <p style="color: rgba(255,255,255,0.8); margin-bottom: 30px;">Não entregamos apenas procedimentos, entregamos confiança, bem-estar e resultados que você pode ver e sentir.</p>
+          <a href="#contato" class="btn-primary" style="background: #fff; color: var(--rose-bold); box-shadow: 0 4px 20px rgba(0,0,0,0.1);">Falar com um Consultor</a>
+        </div>
+        
+        <div class="diferenciais-cards">
+          <div class="dif-card reveal" data-delay="100">
+            <div class="dif-icon-wrapper">👩‍⚕️</div>
+            <h4>Especialistas Qualificadas</h4>
+            <p>Equipe multidisciplinar formada por biomédicas, fisioterapeutas dermatofuncionais e esteticistas constantemente atualizadas.</p>
+          </div>
+          
+          <div class="dif-card reveal" data-delay="200">
+            <div class="dif-icon-wrapper">🔬</div>
+            <h4>Tecnologia de Ponta</h4>
+            <p>Aparelhagem moderna, certificada internacionalmente e com manutenção rigorosa para garantir eficácia absoluta.</p>
+          </div>
+          
+          <div class="dif-card reveal" data-delay="300">
+            <div class="dif-icon-wrapper">🛋️</div>
+            <h4>Experiência Spa</h4>
+            <p>Recepção acolhedora, chás relaxantes, salas climatizadas e aromaterapia para você se desconectar da rotina.</p>
+          </div>
+          
+          <div class="dif-card reveal" data-delay="400">
+            <div class="dif-icon-wrapper">🎯</div>
+            <h4>Protocolos Personalizados</h4>
+            <p>Nenhuma pele é igual a outra. Desenvolvemos um plano de tratamento único após análise minuciosa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPE / PROFISSIONAIS -->
+  <section class="profissionais" id="profissionais">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">A Nossa Equipe</span>
+        <h2 class="section-title">Profissionais de Excelência<br/><span class="gradient-text">Focadas em Você</span></h2>
+      </div>
+
+      <div class="equipe-grid">
+        <div class="profissional-item reveal">
+          <div class="prof-img">
+            <div class="img-placeholder"><span>👩‍⚕️</span></div>
+          </div>
+          <div class="prof-info">
+            <h3>Dra. Marina Costa</h3>
+            <span>Biomédica Esteta (CRBM-SP 12345)</span>
+            <p>Fundadora da 2M, especialista em harmonização facial, preenchimentos avançados e fios de PDO, com mais de 10 anos de atuação no mercado da beleza.</p>
+          </div>
+        </div>
+
+        <div class="profissional-item reveal" data-delay="150">
+          <div class="prof-img">
+            <div class="img-placeholder"><span>👩‍⚕️</span></div>
+          </div>
+          <div class="prof-info">
+            <h3>Dra. Maysa Oliveira</h3>
+            <span>Fisioterapeuta Dermatofuncional (CREFITO-3 54321)</span>
+            <p>Diretora clínica, especialista no uso de alta tecnologia (lasers, ultrassom) e protocolos de emagrecimento e remodelação corporal.</p>
+          </div>
+        </div>
+
+        <div class="profissional-item reveal" data-delay="300">
+          <div class="prof-img">
+            <div class="img-placeholder"><span>🧖‍♀️</span></div>
+          </div>
+          <div class="prof-info">
+            <h3>Camila Santos</h3>
+            <span>Esteticista e Cosmetóloga</span>
+            <p>Especialista em tratamentos faciais como limpeza de pele profunda, peelings orgânicos e revitalização cutânea com ativos dermocosméticos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS / RESULTADOS -->
+  <section class="depoimentos" id="depoimentos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Histórias Reais</span>
+        <h2 class="section-title">A Transformação vista<br/><span class="gradient-text">através dos Nossos Clientes</span></h2>
+      </div>
+
+      <div class="testimonials-wrapper reveal">
+        <div class="testimonial-track" id="testimonialTrack">
+          
+          <div class="testimonial-slide">
+            <div class="test-content">
+              <div class="quote-icon">"</div>
+              <p>Fazer meu tratamento de harmonização na 2M foi a melhor decisão. Fiquei com muito medo de não ficar natural, mas a Dra. Marina teve um cuidado extremo. O resultado ficou sutil, elegante e minha autoestima mudou completamente!</p>
+              <div class="test-author">
+                <div class="author-avatar" style="background: #eacbd2;">A</div>
+                <div class="author-details">
+                  <strong>Amanda Farias</strong>
+                  <span>Harmonização Facial</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-slide">
+            <div class="test-content">
+              <div class="quote-icon">"</div>
+              <p>A clínica é um verdadeiro refúgio. Após as 10 sessões de Criolipólise e drenagem linfática, eu reduzi medidas de uma forma que nunca consegui apenas com academia. O atendimento das meninas é nota mil, muito carinho e respeito.</p>
+              <div class="test-author">
+                <div class="author-avatar" style="background: #efc8b1;">J</div>
+                <div class="author-details">
+                  <strong>Juliana Martins</strong>
+                  <span>Protocolo Corporal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-slide">
+            <div class="test-content">
+              <div class="quote-icon">"</div>
+              <p>Trato meu melasma aqui há 6 meses. O protocolo sugerido com peelings e laser transformou minha pele. Hoje eu quase não uso maquiagem para sair, algo impensável antes. Gratidão eterna a toda equipe da 2M Estética.</p>
+              <div class="test-author">
+                <div class="author-avatar" style="background: #ce93d8;">C</div>
+                <div class="author-details">
+                  <strong>Carolina Lima</strong>
+                  <span>Tratamento Melasma</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        
+        <div class="test-nav">
+          <button class="test-btn" id="testPrev">←</button>
+          <div class="test-dots" id="testDots"></div>
+          <button class="test-btn" id="testNext">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner reveal">
+    <div class="container">
+      <div class="cta-inner">
+        <h2>Sua jornada de amor-próprio<br>começa aqui.</h2>
+        <p>Agende uma avaliação minuciosa com nossa equipe e descubra o protocolo ideal para destacar o que você tem de melhor.</p>
+        <a href="#contato" class="btn-primary" style="background: #fff; color: var(--rose-bold);">Agendar Avaliação e Consulta</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato" id="contato">
+    <div class="container">
+      <div class="contato-grid">
+        <div class="contato-info reveal">
+          <span class="section-tag">Agendamento</span>
+          <h2 class="section-title">Estamos Prontas<br/><span class="gradient-text">Para Receber Você</span></h2>
+          <p class="contato-desc">Preencha o formulário ao lado para solicitar o seu agendamento ou, se preferir uma resposta instantânea, chame nossa equipe comercial diretamente no WhatsApp.</p>
+          
+          <div class="contato-cards">
+            <div class="info-card">
+              <div class="info-icon">📍</div>
+              <h4>Onde Estamos</h4>
+              <p>Rua da Beleza, 500 - Sala 12<br>Jardins, São Paulo - SP</p>
+            </div>
+            
+            <div class="info-card">
+              <div class="info-icon">📞</div>
+              <h4>Contatos</h4>
+              <p>Whatsapp: (11) 9 9999-9999<br>Telefone: (11) 3333-4444</p>
+            </div>
+            
+            <div class="info-card">
+              <div class="info-icon">🕒</div>
+              <h4>Horário VIP</h4>
+              <p>Seg a Sex: 08:00 às 20:00<br>Sábados: 09:00 às 15:00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contato-form-wrapper reveal" data-delay="150">
+          <form class="contato-form" id="mainForm">
+            <h3 style="margin-bottom: 24px; font-family: 'Playfair Display'; font-size: 1.5rem;">Solicite sua Avaliação</h3>
+            <div class="form-group">
+              <label for="nome">Nome Completo</label>
+              <input type="text" id="nome" required placeholder="Como gosta de ser chamada?">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="whatsapp">WhatsApp</label>
+                <input type="tel" id="whatsapp" required placeholder="(11) 9 0000-0000">
+              </div>
+              <div class="form-group">
+                <label for="interesse">Área de Interesse</label>
+                <select id="interesse">
+                  <option value="">Selecione...</option>
+                  <option>Estética Facial</option>
+                  <option>Estética Corporal</option>
+                  <option>Depilação a Laser</option>
+                  <option>Não tenho certeza (Avaliação Geral)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label for="msg">Mensagem (opcional)</label>
+              <textarea id="msg" placeholder="Gostaria de falar sobre algo específico?"></textarea>
+            </div>
+            <button type="submit" id="btnSubmit" class="btn-primary" style="width: 100%; justify-content: center;">
+              Enviar Solicitação →
+            </button>
+            <div class="form-feedback" id="formMessage" style="display: none; margin-top: 16px; padding: 16px; border-radius: 8px; font-size: 0.9rem; text-align: center;"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="logo" style="margin-bottom: 16px; color: var(--text-dark);">
+            <span class="logo-icon" style="color: var(--rose-bold);">✧</span>
+            <span class="logo-text">2M <em>Estética</em></span>
+          </a>
+          <p>Oferecemos tratamentos estéticos de alta tecnologia para valorizar sua essência. Seu corpo, seu templo.</p>
+          <div class="socials">
+            <a href="#" class="social-btn">IG</a>
+            <a href="#" class="social-btn">FB</a>
+            <a href="#" class="social-btn">TK</a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Navegação</h4>
+          <a href="#sobre">A Clínica</a>
+          <a href="#tratamentos">Tratamentos</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#profissionais">A Equipe</a>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Tratamentos</h4>
+          <a href="#">Harmonização Facial</a>
+          <a href="#">Toxina Botulínica</a>
+          <a href="#">Preenchimento</a>
+          <a href="#">Laser & Ultraformer</a>
+          <a href="#">Emagrecimento</a>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <a href="#">Política de Privacidade</a>
+          <a href="#">Termos de Uso</a>
+          <a href="#">Trabalhe Conosco</a>
+          <p style="margin-top: 16px; font-size: 0.8rem; color: #999;">RT: Dra. Marina Costa<br>CRBM-SP 12345</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 2M Estética Avançada. Todos os direitos reservados.</p>
+        <p>Desenvolvido com <span style="color: var(--rose-bold);">&hearts;</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FAB -->
+  <a href="https://wa.me/5511999999999" target="_blank" class="wpp-btn" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    <div class="pulse-ring"></div>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

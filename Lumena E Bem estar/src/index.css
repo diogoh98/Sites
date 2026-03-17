@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-off-white text-charcoal font-jost antialiased selection:bg-rose-gold-light selection:text-charcoal;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .clip-ellipse-bottom {
+    clip-path: ellipse(55% 100% at 50% 0%);
+  }
+  .clip-ellipse-top {
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  
+  .glass-panel {
+    @apply backdrop-blur-md bg-white/70 shadow-[0_8px_48px_rgba(196,149,106,0.10)];
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(250, 248, 245, 0.4);
+  }
+}
+
+/* Base Shadows globally matching brand */
+* {
+  --tw-shadow-color: rgba(196,149,106,0.10);
+}

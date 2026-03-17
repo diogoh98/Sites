@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spa e Odonto | Cuidado com Excelência e Bem-Estar</title>
+  <meta name="description" content="Clínica odontológica Spa e Odonto — tratamentos modernos com conforto e tecnologia de ponta. Agende sua consulta e sorria com saúde!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Spa <em>&</em> Odonto</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#servicos" class="nav-link">Serviços</a>
+        <a href="#diferenciais" class="nav-link">Diferenciais</a>
+        <a href="#equipe" class="nav-link">Equipe</a>
+        <a href="#depoimentos" class="nav-link">Depoimentos</a>
+        <a href="#contato" class="nav-btn">Agendar Consulta</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+      <span class="hero-tag fade-up">✦ Odontologia & Bem-Estar</span>
+      <h1 class="hero-title fade-up">
+        O Sorriso que Você<br/>
+        <span class="gradient-text">Sempre Sonhou</span>
+      </h1>
+      <p class="hero-subtitle fade-up">
+        Tecnologia de ponta, ambiente spa e cuidado personalizado.<br/>
+        Transformamos seu sorriso em arte.
+      </p>
+      <div class="hero-actions fade-up">
+        <a href="#contato" class="btn-primary">Agendar Consulta</a>
+        <a href="#servicos" class="btn-outline">Nossos Serviços</a>
+      </div>
+      <div class="hero-stats fade-up">
+        <div class="stat">
+          <strong>+5.000</strong>
+          <span>Pacientes Atendidos</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>15+</strong>
+          <span>Anos de Experiência</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <strong>98%</strong>
+          <span>Índice de Satisfação</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Rolar</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+        <div class="sobre-visual">
+          <div class="sobre-img-wrapper">
+            <div class="sobre-img-card">
+              <div class="img-placeholder sobre-img-main">
+                <div class="placeholder-icon">🦷</div>
+              </div>
+            </div>
+            <div class="sobre-badge">
+              <span class="badge-num">15+</span>
+              <span class="badge-label">Anos de excelência</span>
+            </div>
+          </div>
+        </div>
+        <div class="sobre-text reveal">
+          <span class="section-tag">Nossa História</span>
+          <h2 class="section-title">Onde a Odontologia<br/><span class="gradient-text">encontra o Bem-Estar</span></h2>
+          <p class="sobre-desc">A <strong>Spa e Odonto</strong> nasceu da visão de unir a precisão da odontologia moderna com a filosofia de cuidado integral de um spa. Aqui, cada detalhe é pensado para que você se sinta acolhido, relaxado e confiante desde a entrada até o seu sorriso transformado.</p>
+          <p class="sobre-desc">Nossa equipe de especialistas altamente qualificados utiliza as tecnologias mais avançadas do mercado, sempre priorizando o seu conforto, segurança e resultado impecável.</p>
+          <div class="sobre-pilares">
+            <div class="pilar">
+              <div class="pilar-icon">🏅</div>
+              <div>
+                <strong>Excelência Clínica</strong>
+                <span>Protocolos internacionais</span>
+              </div>
+            </div>
+            <div class="pilar">
+              <div class="pilar-icon">💎</div>
+              <div>
+                <strong>Experiência Premium</strong>
+                <span>Ambiente spa relaxante</span>
+              </div>
+            </div>
+            <div class="pilar">
+              <div class="pilar-icon">🔬</div>
+              <div>
+                <strong>Tecnologia Avançada</strong>
+                <span>Equipamentos de última geração</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="servicos" id="servicos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">O Que Fazemos</span>
+        <h2 class="section-title">Tratamentos que<br/><span class="gradient-text">Transformam Sorrisos</span></h2>
+        <p class="section-subtitle">Soluções completas para a saúde e estética do seu sorriso</p>
+      </div>
+      <div class="servicos-grid">
+
+        <div class="servico-card reveal" data-delay="0">
+          <div class="servico-icon-bg" style="--color: #0d9aaf">
+            <span>✨</span>
+          </div>
+          <h3>Clareamento Dental</h3>
+          <p>Clareza e brilho em seu sorriso com tecnologia LED de última geração. Resultados visíveis na mesma sessão.</p>
+          <a href="#contato" class="servico-link">Saiba mais →</a>
+        </div>
+
+        <div class="servico-card reveal" data-delay="100">
+          <div class="servico-icon-bg" style="--color: #7c5cbf">
+            <span>🦷</span>
+          </div>
+          <h3>Implantes Dentários</h3>
+          <p>Recupere sua mastigação e autoestima com implantes de titânio de alta precisão, com protocolo minimamente invasivo.</p>
+          <a href="#contato" class="servico-link">Saiba mais →</a>
+        </div>
+
+        <div class="servico-card reveal" data-delay="200">
+          <div class="servico-icon-bg" style="--color: #2d9e76">
+            <span>😊</span>
+          </div>
+          <h3>Ortodontia</h3>
+          <p>Alinhamento perfeito com aparelhos tradicionais, estéticos ou o inovador Invisalign, sem abrir mão do estilo.</p>
+          <a href="#contato" class="servico-link">Saiba mais →</a>
+        </div>
+
+        <div class="servico-card reveal" data-delay="0">
+          <div class="servico-icon-bg" style="--color: #d4853a">
+            <span>💎</span>
+          </div>
+          <h3>Facetas de Porcelana</h3>
+          <p>Lentes de contato dental ultrafinas que corrigem forma, cor e tamanho dos dentes com resultado natural e duradouro.</p>
+          <a href="#contato" class="servico-link">Saiba mais →</a>
+        </div>
+
+        <div class="servico-card reveal" data-delay="100">
+          <div class="servico-icon-bg" style="--color: #c74c6e">
+            <span>🌿</span>
+          </div>
+          <h3>Periodontia</h3>
+          <p>Saúde gengival com tratamentos especializados que protegem sua saúde bucal e geral de forma integrada.</p>
+          <a href="#contato" class="servico-link">Saiba mais →</a>
+        </div>
+
+        <div class="servico-card reveal" data-delay="200">
+          <div class="servico-icon-bg" style="--color: #1a7ab5">
+            <span>👶</span>
+          </div>
+          <h3>Odontopediatria</h3>
+          <p>Cuidado especial para os pequenos em um ambiente acolhedor e lúdico, formando hábitos de saúde desde a infância.</p>
+          <a href="#contato" class="servico-link">Saiba mais →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="diferenciais" id="diferenciais">
+    <div class="diferenciais-bg"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag" style="color:#a8d8e0; border-color:#a8d8e040">Experiência Única</span>
+        <h2 class="section-title" style="color:#fff">Por Que Escolher<br/><span class="gradient-text">a Spa e Odonto?</span></h2>
+      </div>
+      <div class="diferenciais-grid">
+        <div class="diferencial-item reveal">
+          <div class="dif-icon">🛋️</div>
+          <h4>Ambiente Spa</h4>
+          <p>Cadeiras massageadoras, aromaterapia, música relaxante e atendimento VIP desde o primeiro contato.</p>
+        </div>
+        <div class="diferencial-item reveal">
+          <div class="dif-icon">📡</div>
+          <h4>Tecnologia Digital</h4>
+          <p>Scanner 3D intraoral, tomografia cone-beam e planejamento digital do sorriso (DSD).</p>
+        </div>
+        <div class="diferencial-item reveal">
+          <div class="dif-icon">😴</div>
+          <h4>Sedação Consciente</h4>
+          <p>Para pacientes com ansiedade, oferecemos sedação segura e confortável para tratamentos tranquilos.</p>
+        </div>
+        <div class="diferencial-item reveal">
+          <div class="dif-icon">📅</div>
+          <h4>Agendamento 24h</h4>
+          <p>Agende pelo WhatsApp, app ou site a qualquer hora. Flexibilidade total para caber na sua rotina.</p>
+        </div>
+        <div class="diferencial-item reveal">
+          <div class="dif-icon">💳</div>
+          <h4>Facilidade de Pagamento</h4>
+          <p>Parcelamento em até 24x, convênios odontológicos aceitos e planos mensais personalizados.</p>
+        </div>
+        <div class="diferencial-item reveal">
+          <div class="dif-icon">🔒</div>
+          <h4>Esterilização Rigorosa</h4>
+          <p>Protocolos de biossegurança máxima com esterilização completa e materiais descartáveis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section class="equipe" id="equipe">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Nossa Equipe</span>
+        <h2 class="section-title">Especialistas<br/><span class="gradient-text">Apaixonados pelo que Fazem</span></h2>
+      </div>
+      <div class="equipe-grid">
+
+        <div class="membro-card reveal">
+          <div class="membro-foto">
+            <div class="foto-placeholder">
+              <span>👩‍⚕️</span>
+            </div>
+          </div>
+          <div class="membro-info">
+            <h4>Dra. Ana Carolina Mendes</h4>
+            <span class="membro-esp">Implantodontia & Estética Dental</span>
+            <p>CRO-SP 45.231 • Especialista em reabilitação oral e design do sorriso com mais de 12 anos de experiência.</p>
+          </div>
+        </div>
+
+        <div class="membro-card reveal">
+          <div class="membro-foto">
+            <div class="foto-placeholder">
+              <span>👨‍⚕️</span>
+            </div>
+          </div>
+          <div class="membro-info">
+            <h4>Dr. Rodrigo Figueiredo</h4>
+            <span class="membro-esp">Ortodontia & Invisalign</span>
+            <p>CRO-SP 38.742 • Certificado Invisalign Platinum, especialista em tratamentos invisíveis e funcionais.</p>
+          </div>
+        </div>
+
+        <div class="membro-card reveal">
+          <div class="membro-foto">
+            <div class="foto-placeholder">
+              <span>👩‍⚕️</span>
+            </div>
+          </div>
+          <div class="membro-info">
+            <h4>Dra. Juliana Ramos</h4>
+            <span class="membro-esp">Periodontia & Saúde Bucal</span>
+            <p>CRO-SP 52.018 • Mestre em periodontia pela USP, especialista em tratamentos gengivais avançados.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="depoimentos" id="depoimentos">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Depoimentos</span>
+        <h2 class="section-title">O Que Nossos<br/><span class="gradient-text">Pacientes Dizem</span></h2>
+      </div>
+      <div class="depoimentos-slider">
+        <div class="depoimentos-track" id="depTrack">
+
+          <div class="depoimento-card">
+            <div class="dep-stars">★★★★★</div>
+            <p class="dep-text">"Nunca pensei que ir ao dentista poderia ser tão relaxante! O ambiente é incrível, a equipe é super cuidadosa e meu sorriso ficou exatamente como eu sempre quis. Me sinto uma nova pessoa!"</p>
+            <div class="dep-autor">
+              <div class="dep-avatar">MR</div>
+              <div>
+                <strong>Mariana Ribeiro</strong>
+                <span>Clareamento + Facetas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="depoimento-card">
+            <div class="dep-stars">★★★★★</div>
+            <p class="dep-text">"Fiz meu implante aqui e foi a melhor decisão. Sem dor, sem estresse, resultado perfeito. A Dra. Ana é uma artista! A clínica tem uma energia completamente diferente de tudo que já vi."</p>
+            <div class="dep-autor">
+              <div class="dep-avatar">CL</div>
+              <div>
+                <strong>Carlos Lima</strong>
+                <span>Implante Dentário</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="depoimento-card">
+            <div class="dep-stars">★★★★★</div>
+            <p class="dep-text">"Tinha muito medo de dentista, mas na Spa e Odonto foi completamente diferente. A sedação consciente foi um divisor de águas. Meu sorriso está transformado e minha autoestima lá em cima!"</p>
+            <div class="dep-autor">
+              <div class="dep-avatar">PS</div>
+              <div>
+                <strong>Patricia Souza</strong>
+                <span>Ortodontia Invisalign</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="depoimento-card">
+            <div class="dep-stars">★★★★★</div>
+            <p class="dep-text">"Trouxe minha filha para o tratamento pediátrico e fiquei encantada. Ela adorou a clínica e foi super bem atendida. Profissionalismo e carinho em cada detalhe. Recomendo demais!"</p>
+            <div class="dep-autor">
+              <div class="dep-avatar">AF</div>
+              <div>
+                <strong>Andrea Ferreira</strong>
+                <span>Odontopediatria</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn" id="prevBtn" aria-label="Anterior">‹</button>
+          <div class="slider-dots" id="sliderDots"></div>
+          <button class="slider-btn" id="nextBtn" aria-label="Próximo">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-bg"></div>
+    <div class="container cta-content reveal">
+      <div class="cta-text">
+        <h2>Pronto para Transformar<br/><span class="gradient-text">o Seu Sorriso?</span></h2>
+        <p>Agende sua avaliação gratuita e descubra o tratamento ideal para você.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="https://wa.me/5511999999999" target="_blank" class="btn-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.116 1.527 5.845L.057 23.59a.75.75 0 0 0 .916.964l5.956-1.524A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.717 9.717 0 0 1-4.95-1.354l-.356-.212-3.675.94.979-3.576-.232-.369A9.718 9.718 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a href="#contato" class="btn-primary">Agendar Online</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato" id="contato">
+    <div class="container">
+      <div class="contato-grid">
+        <div class="contato-info reveal">
+          <span class="section-tag">Fale Conosco</span>
+          <h2 class="section-title">Agende Sua<br/><span class="gradient-text">Consulta Gratuita</span></h2>
+          <p class="contato-desc">Estamos aqui para responder todas as suas dúvidas e ajudar você a dar o primeiro passo em direção ao sorriso dos seus sonhos.</p>
+          <div class="contato-detalhes">
+            <div class="detalhe-item">
+              <div class="detalhe-icon">📍</div>
+              <div>
+                <strong>Endereço</strong>
+                <span>Av. Paulista, 1234, Sala 501<br/>Bela Vista – São Paulo/SP</span>
+              </div>
+            </div>
+            <div class="detalhe-item">
+              <div class="detalhe-icon">📞</div>
+              <div>
+                <strong>Telefone / WhatsApp</strong>
+                <span>(11) 9 9999-9999</span>
+              </div>
+            </div>
+            <div class="detalhe-item">
+              <div class="detalhe-icon">🕒</div>
+              <div>
+                <strong>Horário de Atendimento</strong>
+                <span>Seg–Sex: 8h–20h<br/>Sáb: 8h–14h</span>
+              </div>
+            </div>
+            <div class="detalhe-item">
+              <div class="detalhe-icon">✉️</div>
+              <div>
+                <strong>E-mail</strong>
+                <span>contato@spaeodonto.com.br</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contato-form-wrapper reveal">
+          <form class="contato-form" id="contatoForm">
+            <div class="form-group">
+              <label for="nome">Nome Completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="tel">Telefone</label>
+                <input type="tel" id="tel" name="tel" placeholder="(11) 9 0000-0000" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="servico">Serviço de Interesse</label>
+              <select id="servico" name="servico">
+                <option value="">Selecione um serviço</option>
+                <option>Clareamento Dental</option>
+                <option>Implantes Dentários</option>
+                <option>Ortodontia / Invisalign</option>
+                <option>Facetas de Porcelana</option>
+                <option>Periodontia</option>
+                <option>Odontopediatria</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensagem">Mensagem (opcional)</label>
+              <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte-nos um pouco sobre o que você precisa..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary form-btn" id="formBtn">
+              Enviar Solicitação
+              <span class="btn-arrow">→</span>
+            </button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">✓</div>
+            <h3>Solicitação Enviada!</h3>
+            <p>Entraremos em contato em breve. Obrigado pela confiança!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="logo">
+            <span class="logo-icon">✦</span>
+            <span class="logo-text">Spa <em>&</em> Odonto</span>
+          </a>
+          <p>Transformando sorrisos com tecnologia, cuidado e a filosofia do bem-estar.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h5>Serviços</h5>
+          <a href="#servicos">Clareamento Dental</a>
+          <a href="#servicos">Implantes</a>
+          <a href="#servicos">Ortodontia</a>
+          <a href="#servicos">Facetas</a>
+          <a href="#servicos">Periodontia</a>
+          <a href="#servicos">Odontopediatria</a>
+        </div>
+        <div class="footer-links">
+          <h5>A Clínica</h5>
+          <a href="#sobre">Sobre Nós</a>
+          <a href="#equipe">Nossa Equipe</a>
+          <a href="#diferenciais">Diferenciais</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <div class="footer-links">
+          <h5>Informações</h5>
+          <a href="#">Política de Privacidade</a>
+          <a href="#">Termos de Uso</a>
+          <a href="#">Acessibilidade</a>
+          <a href="#">CRO-SP Registro</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Spa e Odonto. Todos os direitos reservados.</p>
+        <p>Desenvolvido com <span style="color:#e05c7c">♥</span> para o seu sorriso</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/5511999999999" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    <span class="wpp-pulse"></span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
