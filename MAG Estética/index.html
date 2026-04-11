@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Estética Avançada | A ciência da beleza</title>
+    <meta name="description" content="A ciência da beleza, o brilho da sua essência. Procedimentos minimamente invasivos com resultados naturais na Av. Faria Lima, São Paulo.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div class="scroll-progress"></div>
+
+    <!-- Cursor customizado -->
+    <div class="custom-cursor"></div>
+
+    <!-- Navegação -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">LUMINA</a>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#tratamentos">Tratamentos</a></li>
+                <li><a href="#clinica">A Clínica</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <a href="#contato" class="btn btn-primary d-none-mobile">Agendar Consulta</a>
+            
+            <button class="menu-toggle" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Menu Mobile -->
+    <div class="mobile-menu">
+        <ul class="mobile-nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#tratamentos">Tratamentos</a></li>
+            <li><a href="#clinica">A Clínica</a></li>
+            <li><a href="#contato">Contato</a></li>
+            <li><a href="#contato" class="btn btn-primary">Agendar Consulta</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content animate-on-scroll">
+            <span class="hero-tag">Estética de Precisão em São Paulo</span>
+            <h1 class="hero-title">A ciência da beleza, o brilho da sua essência.</h1>
+            <p class="hero-subtitle">Procedimentos minimamente invasivos com resultados naturais. Na Av. Faria Lima, coração de São Paulo.</p>
+            <div class="hero-ctas">
+                <a href="#contato" class="btn btn-primary">Agendar Consulta</a>
+                <a href="#tratamentos" class="btn btn-outline">Conheça os Tratamentos</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Serviços -->
+        <section id="tratamentos" class="services section-padding">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <h2 class="section-title">Nossa Expertise</h2>
+                    <p class="section-subtitle">Protocolos personalizados para realçar a sua beleza natural.</p>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card animate-on-scroll" style="transition-delay: 0.1s;">
+                        <div class="card-border-top"></div>
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="M9 10a3 3 0 106 0"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Harmonização Facial</h3>
+                        <p class="service-desc">Preenchimento com ácido hialurônico e bioestimuladores para resultados naturais e harmoniosos.</p>
+                    </div>
+
+                    <div class="service-card animate-on-scroll" style="transition-delay: 0.2s;">
+                        <div class="card-border-top"></div>
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Tecnologia Laser</h3>
+                        <p class="service-desc">Depilação definitiva e tratamento de manchas com Luz Pulsada de última geração.</p>
+                    </div>
+
+                    <div class="service-card animate-on-scroll" style="transition-delay: 0.3s;">
+                        <div class="card-border-top"></div>
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Skincare High-Tech</h3>
+                        <p class="service-desc">Limpeza profunda com hidrosucção — tecnologia que renova e revitaliza a pele.</p>
+                    </div>
+
+                    <div class="service-card animate-on-scroll" style="transition-delay: 0.4s;">
+                        <div class="card-border-top"></div>
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 4a2 2 0 100-4 2 2 0 000 4z"/>
+                                <path d="M14.5 10c0-1.5-1.5-2.5-2.5-2.5S9.5 8.5 9.5 10c0 1 1 1.5 1.5 2L10 18H9v4h6v-4h-1l-1-6c.5-.5 1.5-1 1.5-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Protocolos Corporais</h3>
+                        <p class="service-desc">Criolipólise de placas e drenagem linfática mecânica para remodelamento corporal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ambiente -->
+        <section id="clinica" class="environment">
+            <div class="env-layout">
+                <div class="env-image-col">
+                    <div id="img-ambiente" class="env-image"></div>
+                </div>
+                <div class="env-text-col">
+                    <div class="env-content animate-on-scroll">
+                        <span class="section-label">Nossa Clínica</span>
+                        <h2 class="env-title">Um espaço criado para a sua transformação</h2>
+                        <p class="env-desc">Localizada no coração do Itaim Bibi, a Lumina foi projetada para oferecer uma experiência completa — do acolhimento à tecnologia. Cada detalhe do nosso espaço reflete nosso compromisso com excelência.</p>
+                        <div class="env-address">
+                            <p>Av. Brg. Faria Lima, 2500 - Itaim Bibi, São Paulo - SP</p>
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="link-with-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-map">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            Ver no mapa
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dra. Helena -->
+        <section class="dra-helena section-padding">
+            <div class="container container-dra">
+                <div class="dra-text animate-on-scroll">
+                    <span class="label-gold">Fundadora & Diretora Clínica</span>
+                    <h2 class="dra-title">Dra. Helena Lumina</h2>
+                    <h3 class="dra-subtitle">CRM 12345-SP | Especialista em Medicina Estética</h3>
+                    <p class="dra-bio">Com mais de 15 anos dedicados à medicina estética, a Dra. Helena Lumina combina formação científica de excelência com sensibilidade artística. Formada pela USP com especialização em Paris, é referência em harmonização facial natural e rejuvenescimento com tecnologia de ponta.</p>
+                </div>
+                <div class="dra-image-wrapper animate-on-scroll">
+                    <img id="img-dra" src="./assets/img/dra.png" alt="Dra. Helena Lumina" class="dra-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Depoimentos -->
+        <section class="testimonials section-padding">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <h2 class="section-title">Resultados que falam por si</h2>
+                </div>
+                <div class="testimonials-grid">
+                    
+                    <div class="testimonial-card animate-on-scroll" style="transition-delay: 0.1s;">
+                        <span class="quote-icon">“</span>
+                        <p class="testimonial-text">Resultado absolutamente natural. A Dra. Helena entendeu exatamente o que eu queria sem exageros. Minha pele nunca esteve tão bonita.</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">Ana Clara M.</span>
+                            <span class="author-service">Harmonização Facial</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card animate-on-scroll" style="transition-delay: 0.2s;">
+                        <span class="quote-icon">“</span>
+                        <p class="testimonial-text">Fiz criolipólise e os resultados foram surpreendentes. Ambiente sofisticado, equipe atenciosa. Vale cada centavo.</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">Beatriz R.</span>
+                            <span class="author-service">Protocolo Corporal</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card animate-on-scroll" style="transition-delay: 0.3s;">
+                        <span class="quote-icon">“</span>
+                        <p class="testimonial-text">O laser de luz pulsada transformou minha pele em poucas sessões. Atendimento impecável do início ao fim.</p>
+                        <div class="testimonial-author">
+                            <span class="author-name">Fernanda K.</span>
+                            <span class="author-service">Tecnologia Laser</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Central -->
+        <section class="cta-central section-padding">
+            <div id="cta-bg" class="cta-bg-image"></div>
+            <div class="container cta-content animate-on-scroll">
+                <h2 class="cta-title">Pronta para começar sua jornada?</h2>
+                <p class="cta-subtitle">Agende sua avaliação e descubra o protocolo ideal para você.</p>
+                <a href="#contato" class="btn btn-primary btn-large">Agendar Minha Consulta</a>
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato" class="contact section-padding">
+            <div class="container contact-grid">
+                <div class="contact-form-wrapper animate-on-scroll">
+                    <h2 class="form-title">Agende sua avaliação</h2>
+                    <form id="contactForm" class="contact-form">
+                        <div class="input-group">
+                            <input type="text" id="nome" name="nome" placeholder="Nome completo" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="email" name="email" placeholder="E-mail" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="tel" id="telefone" name="telefone" placeholder="Telefone / WhatsApp" required>
+                        </div>
+                        <div class="input-group">
+                            <select id="servico" name="servico" required>
+                                <option value="" disabled selected>Serviço de interesse</option>
+                                <option value="harmonizacao">Harmonização Facial</option>
+                                <option value="laser">Tecnologia Laser</option>
+                                <option value="skincare">Skincare High-Tech</option>
+                                <option value="corporal">Protocolos Corporais</option>
+                                <option value="avaliacao">Avaliação Geral</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="mensagem" name="mensagem" placeholder="Mensagem (opcional)" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Enviar Mensagem</button>
+                    </form>
+                </div>
+
+                <div class="contact-info-wrapper animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.786523992015!2d-46.68742888440669!3d-23.576081484675573!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce57731776bb5d%3A0xe5cd6b81d9f4e242!2sAv.%20Brg.%20Faria%20Lima%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1628174523956!5m2!1spt-BR!2sbr" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                    <div class="contact-details">
+                        <div class="detail-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <a href="tel:+5511987654321">(11) 98765-4321</a>
+                        </div>
+                        <div class="detail-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"></circle><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path></svg>
+                            <span>Av. Brg. Faria Lima, 2500 - Itaim Bibi, SP</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            <span>Seg. a Sex. 08:00 - 20:00<br>Sáb. 09:00 - 15:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="#" class="footer-logo">LUMINA</a>
+            <p class="footer-slogan">A ciência da beleza, o brilho da sua essência.</p>
+            <div class="footer-legal">
+                <p>CNPJ: 45.678.123/0001-90 | Lumina Estética Avançada Ltda.</p>
+                <p>Os resultados dos tratamentos podem variar de acordo com cada paciente.</p>
+            </div>
+            <p class="footer-copy">&copy; 2025 — Lumina Estética Avançada. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flutuante -->
+    <a href="https://wa.me/5511987654321" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+        <svg viewBox="0 0 24 24" fill="white" stroke="none">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

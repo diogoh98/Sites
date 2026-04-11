@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurum Clinic — Estética Avançada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E2C97E;
+    --gold-pale: rgba(201,168,76,0.12);
+    --black: #0A0906;
+    --dark: #100F0D;
+    --surface: #161410;
+    --surface2: #1E1C18;
+    --cream: #F0E6D0;
+    --cream-muted: rgba(240,230,208,0.55);
+    --text: #D8CEBB;
+    --text-dim: rgba(216,206,187,0.5);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Montserrat', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--gold); color: var(--black); }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ─── UTILITIES ─── */
+  .gold { color: var(--gold); }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+  .section-tag {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-tag::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.4s ease, backdrop-filter 0.4s ease, padding 0.3s ease;
+  }
+  nav.scrolled {
+    background: rgba(10,9,6,0.92);
+    backdrop-filter: blur(20px);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 38px;
+    height: 38px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .logo-mark svg { width: 100%; height: 100%; }
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .logo-name {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+  }
+  .logo-sub {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cream-muted);
+    transition: color 0.3s ease;
+    font-weight: 400;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .btn-nav {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.7rem 1.6rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .btn-nav:hover {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 8rem 3rem 5rem 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--black) 0%, transparent 40%);
+    z-index: 1;
+  }
+  .hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.55) saturate(0.7);
+  }
+
+  /* Fake hero image using CSS gradient art */
+  .hero-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(ellipse at 60% 30%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 70%, rgba(201,168,76,0.05) 0%, transparent 50%),
+      linear-gradient(135deg, #1a1710 0%, #0f0e0a 40%, #1c1a14 100%);
+    position: relative;
+  }
+  .hero-img-placeholder::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='0.5' fill='rgba(201,168,76,0.3)'/%3E%3C/svg%3E");
+    opacity: 0.4;
+  }
+
+  /* Marble texture lines */
+  .marble-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.06;
+  }
+  .marble-lines::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    top: 35%;
+    left: -50%;
+    transform: rotate(-8deg);
+    box-shadow:
+      0 80px 0 rgba(201,168,76,0.5),
+      0 -120px 0 rgba(201,168,76,0.3),
+      0 200px 0 rgba(201,168,76,0.4),
+      0 320px 0 rgba(201,168,76,0.2);
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 6vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+    font-weight: 300;
+  }
+
+  .hero-subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: var(--cream-muted);
+    max-width: 360px;
+    line-height: 1.9;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.9s forwards;
+  }
+
+  .btn-primary {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 1rem 2.4rem;
+    background: var(--gold);
+    color: var(--black);
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--gold-light);
+    transition: left 0.4s ease;
+  }
+  .btn-primary:hover::before { left: 0; }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 400;
+    padding: 1rem 2rem;
+    background: transparent;
+    color: var(--cream-muted);
+    text-decoration: none;
+    border: 1px solid rgba(216,206,187,0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.2s forwards;
+  }
+  .hero-badge-circle {
+    width: 90px;
+    height: 90px;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-badge-circle::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 50%;
+  }
+  .hero-badge-inner {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--gold);
+    line-height: 1.3;
+  }
+  .hero-badge-inner strong { display: block; font-size: 1.4rem; font-weight: 300; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 3;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.4s forwards;
+  }
+  .hero-scroll span {
+    font-size: 0.5rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--surface);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 2.5rem 2rem;
+  }
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    text-align: center;
+  }
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    position: relative;
+  }
+  .stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 15%; bottom: 15%;
+    width: 1px;
+    background: rgba(201,168,76,0.15);
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-weight: 400;
+  }
+
+  /* ─── ABOUT ─── */
+  .about {
+    padding: 7rem 2rem;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .about::before {
+    content: 'AURUM';
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 18vw;
+    font-weight: 300;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.05);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.1em;
+  }
+  .about-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background:
+      radial-gradient(ellipse at 40% 60%, rgba(201,168,76,0.15) 0%, transparent 60%),
+      linear-gradient(145deg, #1e1b15 0%, #141210 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-img::after {
+    content: '✦';
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    font-size: 1.5rem;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+  .about-img-frame {
+    position: absolute;
+    top: 1.5rem;
+    right: -1.5rem;
+    bottom: -1.5rem;
+    left: 1.5rem;
+    border: 1px solid rgba(201,168,76,0.2);
+    pointer-events: none;
+  }
+  .about-img-label {
+    position: absolute;
+    bottom: -1.5rem;
+    left: 2rem;
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .doc-icon {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .doc-icon svg { width: 120px; height: 120px; opacity: 0.06; }
+
+  .about-content { padding-left: 1rem; }
+  .about-eyebrow { margin-bottom: 1.5rem; }
+  .about-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .about-title em { font-style: italic; color: var(--gold-light); }
+  .about-body {
+    font-size: 0.8rem;
+    color: var(--cream-muted);
+    line-height: 1.95;
+    margin-bottom: 2rem;
+  }
+  .about-creds {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .cred-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+  .cred-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .about-signature {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── SERVICES ─── */
+  .services {
+    padding: 7rem 2rem;
+    background: var(--black);
+  }
+  .services-header {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .services-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.15;
+    max-width: 460px;
+  }
+  .services-title em { font-style: italic; color: var(--gold-light); }
+  .services-desc {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    max-width: 300px;
+    line-height: 1.85;
+    text-align: right;
+  }
+
+  .tabs-wrapper { max-width: 1200px; margin: 0 auto; }
+  .tabs-nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 3rem;
+  }
+  .tabs-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    font-family: var(--font-body);
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 1rem 1.4rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    margin-bottom: -1px;
+  }
+  .tab-btn:hover { color: var(--gold); }
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5px; }
+
+  .service-card {
+    background: var(--surface);
+    padding: 2rem 2rem 2.5rem;
+    border: 1px solid rgba(201,168,76,0.06);
+    transition: border-color 0.3s ease, background 0.3s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { border-color: rgba(201,168,76,0.2); background: var(--surface2); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--gold);
+    opacity: 0.5;
+    margin-bottom: 1.25rem;
+    font-style: italic;
+  }
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .service-desc {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    line-height: 1.85;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials {
+    padding: 7rem 2rem;
+    background: var(--surface);
+    border-top: 1px solid rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials::before {
+    content: '❝';
+    position: absolute;
+    font-family: Georgia, serif;
+    font-size: 20rem;
+    color: rgba(201,168,76,0.03);
+    top: -2rem;
+    left: 2rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .test-header { max-width: 1200px; margin: 0 auto 4rem; }
+  .test-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 300;
+    color: var(--cream);
+    margin-top: 1rem;
+  }
+  .test-title em { font-style: italic; color: var(--gold-light); }
+
+  .test-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+  }
+
+  .test-card {
+    background: var(--surface2);
+    padding: 2.5rem;
+    border: 1px solid rgba(201,168,76,0.06);
+    transition: border-color 0.3s ease;
+    position: relative;
+  }
+  .test-card:hover { border-color: rgba(201,168,76,0.18); }
+
+  .test-stars {
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  .test-quote {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--cream-muted);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .test-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .test-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: var(--gold);
+    font-style: italic;
+    flex-shrink: 0;
+  }
+  .test-name {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact {
+    padding: 7rem 2rem;
+    background: var(--dark);
+    position: relative;
+  }
+  .contact-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .contact-info-eyebrow { margin-bottom: 1.5rem; }
+  .contact-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .contact-title em { font-style: italic; color: var(--gold-light); }
+  .contact-body {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.9;
+    margin-bottom: 3rem;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(201,168,76,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 0.85rem;
+  }
+  .contact-item-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+  }
+  .contact-item-value {
+    font-size: 0.78rem;
+    color: var(--cream-muted);
+    line-height: 1.5;
+  }
+
+  /* FORM */
+  .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .form-control {
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--cream);
+    padding: 0.85rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s ease;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+  .form-control::placeholder { color: var(--text-dim); }
+  .form-control:focus { border-color: rgba(201,168,76,0.5); }
+  select.form-control { cursor: pointer; }
+  select.form-control option { background: var(--surface); }
+  textarea.form-control { resize: vertical; min-height: 100px; }
+  .form-submit {
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .form-note {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 3rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+  .footer-info { font-size: 0.6rem; letter-spacing: 0.1em; color: var(--text-dim); line-height: 1.6; }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a {
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-dim);
+    transition: color 0.3s ease;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 0.6rem; color: var(--text-dim); opacity: 0.5; }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+  .whatsapp-btn {
+    width: 52px;
+    height: 52px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+  }
+  .whatsapp-btn:hover { transform: scale(1.08); box-shadow: 0 6px 32px rgba(201,168,76,0.45); }
+  .whatsapp-btn svg { width: 24px; height: 24px; fill: var(--black); }
+
+  /* ─── DIVIDER ─── */
+  .gold-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    margin: 1.25rem 0;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.6); opacity: 0.4; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── REDUCED MOTION ─── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ─── MOBILE NAV ─── */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,9,6,0.98);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    letter-spacing: 0.05em;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { position: absolute; inset: 0; z-index: 0; }
+    .hero-right::before { background: linear-gradient(to right, rgba(10,9,6,0.9) 0%, rgba(10,9,6,0.5) 100%); }
+    .hero-left {
+      position: relative;
+      z-index: 1;
+      justify-content: flex-end;
+      padding-top: 10rem;
+    }
+    .hero-badge { display: none; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-img-wrap { max-width: 400px; }
+    .test-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .nav-links, .btn-nav { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  @media (max-width: 640px) {
+    .hero-title { font-size: 2.8rem; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2)::after { display: none; }
+    .services-header { flex-direction: column; align-items: flex-start; }
+    .services-desc { text-align: left; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="19" cy="19" r="18" stroke="#C9A84C" stroke-width="0.8"/>
+        <circle cx="19" cy="19" r="12" stroke="#C9A84C" stroke-width="0.4" opacity="0.5"/>
+        <!-- Golden ratio spiral suggestion -->
+        <path d="M19 7 L19 19 L31 19" stroke="#C9A84C" stroke-width="0.7" opacity="0.7"/>
+        <path d="M19 19 Q19 13 13 13 Q13 19 19 19" stroke="#C9A84C" stroke-width="0.6" fill="none" opacity="0.6"/>
+        <circle cx="19" cy="19" r="1.5" fill="#C9A84C" opacity="0.8"/>
+        <circle cx="19" cy="19" r="0.5" fill="#C9A84C"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-name">Aurum</span>
+      <span class="logo-sub">Clinic</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">A Clínica</a></li>
+    <li><a href="#services">Tratamentos</a></li>
+    <li><a href="#testimonials">Depoimentos</a></li>
+    <li><a href="#contact">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5544977773333" class="btn-nav" target="_blank">Agendar Consulta</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+  <a href="#about" onclick="closeMobile()">A Clínica</a>
+  <a href="#services" onclick="closeMobile()">Tratamentos</a>
+  <a href="#testimonials" onclick="closeMobile()">Depoimentos</a>
+  <a href="#contact" onclick="closeMobile()">Contato</a>
+  <a href="https://wa.me/5544977773333" class="btn-primary" target="_blank"><span>Agendar Consulta</span></a>
+</div>
+
+<!-- HERO -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="section-tag">Maringá — PR · Desde 2019</span>
+    </div>
+    <h1 class="hero-title">
+      A ciência da<br>
+      <em>longevidade</em><br>
+      a favor da<br>
+      sua beleza.
+    </h1>
+    <p class="hero-subtitle">
+      Procedimentos de estética avançada com tecnologia de ponta e o olhar clínico da Dra. Sofia Laurent, especialista em Dermatologia e Cosmetologia Avançada.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary"><span>Agendar Avaliação</span></a>
+      <a href="#services" class="btn-outline">Ver Tratamentos</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <div class="marble-lines"></div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-circle">
+        <div class="hero-badge-inner">
+          <strong>+5k</strong>
+          clientes<br>satisfeitas
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar" aria-label="Números da clínica">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="5">0</span>
+      <span class="stat-label">Anos de Excelência</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <span class="stat-num" data-target="20">0</span>
+      <span class="stat-label">Tratamentos Disponíveis</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <span class="stat-num" data-target="5000">0</span>
+      <span class="stat-label">Clientes Transformadas</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <span class="stat-num" data-target="98">0</span>
+      <span class="stat-label">% de Satisfação</span>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <div class="about-img">
+        <div class="doc-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="#C9A84C"/>
+          </svg>
+        </div>
+      </div>
+      <div class="about-img-frame" aria-hidden="true"></div>
+      <div class="about-img-label">Dra. Sofia Laurent</div>
+    </div>
+    <div class="about-content">
+      <div class="about-eyebrow reveal">
+        <span class="section-tag">Sobre a Clínica</span>
+      </div>
+      <h2 class="about-title reveal reveal-delay-1" id="about-title">
+        Medicina estética com <em>rigor científico</em> e toque humano.
+      </h2>
+      <div class="gold-divider reveal reveal-delay-1" aria-hidden="true"></div>
+      <p class="about-body reveal reveal-delay-2">
+        A Aurum Clinic nasceu da convicção de que estética avançada e bem-estar caminham juntos. Cada protocolo é desenhado individualmente pela Dra. Sofia Laurent, combinando as tecnologias mais inovadoras do mercado com uma abordagem profundamente personalizada.
+      </p>
+      <p class="about-body reveal reveal-delay-2">
+        Aqui, você não é atendida por um algoritmo. É acolhida por uma especialista que entende a fisiologia do envelhecimento, respeita sua individualidade e trabalha para resultados naturais, duradouros e seguros.
+      </p>
+      <div class="about-creds reveal reveal-delay-3">
+        <div class="cred-item"><span class="cred-dot" aria-hidden="true"></span>Especialista em Dermatologia e Cosmetologia Avançada</div>
+        <div class="cred-item"><span class="cred-dot" aria-hidden="true"></span>CNPJ 88.999.000/0001-11 — Clínica regularizada</div>
+        <div class="cred-item"><span class="cred-dot" aria-hidden="true"></span>Av. Carlos Borges, 2000 — Corporate, Maringá — PR</div>
+      </div>
+      <div class="about-signature reveal reveal-delay-4">Dra. Sofia Laurent</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services" aria-labelledby="services-title">
+  <div class="services-header">
+    <div>
+      <span class="section-tag reveal">Carta de Serviços</span>
+      <div class="gold-divider reveal" aria-hidden="true"></div>
+      <h2 class="services-title reveal reveal-delay-1" id="services-title">
+        Tratamentos <em>avançados</em><br>para cada objetivo.
+      </h2>
+    </div>
+    <p class="services-desc reveal reveal-delay-2">
+      Cinco categorias especializadas. Um único lugar para cuidar de você com a mais alta tecnologia disponível.
+    </p>
+  </div>
+
+  <div class="tabs-wrapper">
+    <nav class="tabs-nav" aria-label="Categorias de tratamentos" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-injetaveis" data-tab="injetaveis">Injetáveis</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-laser" data-tab="laser">Tecnologias & Laser</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-classica" data-tab="classica">Estética Clássica</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-corporal" data-tab="corporal">Remodelamento Corporal</button>
+      <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-capilar" data-tab="capilar">Tricologia</button>
+    </nav>
+
+    <div id="tab-injetaveis" class="tab-panel active" role="tabpanel" aria-label="Injetáveis e Harmonização Facial">
+      <article class="service-card">
+        <div class="service-num">01</div>
+        <h3 class="service-name">Toxina Botulínica (Botox)</h3>
+        <p class="service-desc">Suavização de rugas dinâmicas — testa, glabela e pés de galinha — além de tratamento para hiperidrose e bruxismo. Prevenção ativa do envelhecimento.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">02</div>
+        <h3 class="service-name">Preenchimento com Ácido Hialurônico</h3>
+        <p class="service-desc">Reposição de volume e reestruturação facial. Aplicações em lábios, olheiras, maçãs do rosto, bigode chinês e contorno de mandíbula.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">03</div>
+        <h3 class="service-name">Bioestimuladores de Colágeno</h3>
+        <p class="service-desc">Sculptra, Radiesse e Elleva. Alta performance para combater flacidez facial e corporal, estimulando produção natural de colágeno a longo prazo.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">04</div>
+        <h3 class="service-name">Fios de PDO</h3>
+        <p class="service-desc">Fios absorvíveis — lisos e espiculados — que promovem efeito lifting imediato e estimulam colágeno de forma intensa na região aplicada.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">05</div>
+        <h3 class="service-name">Skinbooster</h3>
+        <p class="service-desc">Hidratação injetável profunda. Ácido hialurônico não reticulado e vitaminas para devolver viço, brilho e elasticidade à pele.</p>
+      </article>
+    </div>
+
+    <div id="tab-laser" class="tab-panel" role="tabpanel" aria-label="Tecnologias e Lasers">
+      <article class="service-card">
+        <div class="service-num">01</div>
+        <h3 class="service-name">Ultrassom Micro e Macrofocado</h3>
+        <p class="service-desc">Ultraformer / Liftera. Lifting não cirúrgico no rosto e pescoço com destruição de gordura localizada no corpo. A âncora do rejuvenescimento.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">02</div>
+        <h3 class="service-name">Laser Lavieen — Efeito BB Cream</h3>
+        <p class="service-desc">Laser de Thulium que melhora textura da pele, fecha poros, suaviza manchas e proporciona efeito de pele maquiada e radiante.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">03</div>
+        <h3 class="service-name">Microagulhamento Robótico (Morpheus8)</h3>
+        <p class="service-desc">Radiofrequência microagulhada que atinge as camadas mais profundas. Excelente para cicatrizes de acne, estrias, flacidez severa e contorno facial.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">04</div>
+        <h3 class="service-name">Depilação a Laser Crystal 3D</h3>
+        <p class="service-desc">Tecnologia indolor e segura para todos os fototipos. Eliminação dos pelos de forma rápida, confortável e definitiva.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">05</div>
+        <h3 class="service-name">Laser de CO₂ Fracionado</h3>
+        <p class="service-desc">O padrão-ouro para cicatrizes profundas, rugas marcadas e rejuvenescimento global da face. Renovação celular intensa.</p>
+      </article>
+    </div>
+
+    <div id="tab-classica" class="tab-panel" role="tabpanel" aria-label="Estética Clássica e Qualidade de Pele">
+      <article class="service-card">
+        <div class="service-num">01</div>
+        <h3 class="service-name">Limpeza de Pele Fotônica</h3>
+        <p class="service-desc">Extração de cravos e impurezas aliada à tecnologia de LED e laser de baixa potência. Ação bactericida, secativa e calmante.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">02</div>
+        <h3 class="service-name">Peelings Químicos Personalizados</h3>
+        <p class="service-desc">Blends de ácidos formulados exclusivamente para seu tipo de pele. Foco em clareamento de melasma, controle de acne e renovação celular.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">03</div>
+        <h3 class="service-name">Dermaplaning</h3>
+        <p class="service-desc">Esfoliação física com lâmina cirúrgica. Remove células mortas e penugem facial, deixando a pele lisa e melhorando absorção de dermocosméticos.</p>
+      </article>
+    </div>
+
+    <div id="tab-corporal" class="tab-panel" role="tabpanel" aria-label="Remodelamento Corporal">
+      <article class="service-card">
+        <div class="service-num">01</div>
+        <h3 class="service-name">Criolipólise de Placas</h3>
+        <p class="service-desc">Congelamento e destruição de células de gordura de forma confortável, sem a sucção dos aparelhos convencionais.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">02</div>
+        <h3 class="service-name">Lipo Enzimática (Intradermoterapia)</h3>
+        <p class="service-desc">Mesclas redutoras diretamente nas áreas de maior acúmulo — papada, abdômen, flancos e culotes.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">03</div>
+        <h3 class="service-name">Protocolo Bumbum Up</h3>
+        <p class="service-desc">Associação de radiofrequência, corrente russa e bioestimuladores. Trata celulite, levanta e arredonda os glúteos.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">04</div>
+        <h3 class="service-name">Drenagem Linfática Pós-Operatória</h3>
+        <p class="service-desc">Manobras especializadas para acelerar recuperação, reduzir fibroses e diminuir o inchaço após cirurgias plásticas.</p>
+      </article>
+    </div>
+
+    <div id="tab-capilar" class="tab-panel" role="tabpanel" aria-label="Tricologia e Terapias Capilares">
+      <article class="service-card">
+        <div class="service-num">01</div>
+        <h3 class="service-name">MMP Capilar</h3>
+        <p class="service-desc">Microinfusão de Medicamentos na Pele. Vitaminas e fatores de crescimento entregues diretamente no couro cabeludo para tratar alopecia e queda acentuada.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-num">02</div>
+        <h3 class="service-name">Fotobiomodulação Capilar (LEDterapia)</h3>
+        <p class="service-desc">Luzes específicas que aumentam a circulação sanguínea no bulbo capilar, engrossando os fios e estimulando o crescimento.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials" aria-labelledby="test-title">
+  <div class="test-header">
+    <span class="section-tag reveal">Depoimentos</span>
+    <div class="gold-divider reveal" aria-hidden="true"></div>
+    <h2 class="test-title reveal reveal-delay-1" id="test-title">
+      A experiência de quem escolheu <em>a Aurum.</em>
+    </h2>
+  </div>
+  <div class="test-grid">
+    <article class="test-card reveal">
+      <div class="test-stars" aria-label="5 estrelas">★★★★★</div>
+      <blockquote class="test-quote">
+        "A estrutura da Aurum é de cair o queixo, parece um spa de luxo! Fiz meu protocolo de Ultraformer com a Dra. Sofia e os resultados no meu contorno de mandíbula são reais."
+      </blockquote>
+      <div class="test-author">
+        <div class="test-avatar" aria-hidden="true">P</div>
+        <div>
+          <div class="test-name">Patrícia G.</div>
+        </div>
+      </div>
+    </article>
+    <article class="test-card reveal reveal-delay-1">
+      <div class="test-stars" aria-label="5 estrelas">★★★★★</div>
+      <blockquote class="test-quote">
+        "Sempre tive receio de procedimentos estéticos, mas a equipe me explicou tudo sobre o Lavieen e o processo foi super tranquilo. Minha pele melhorou 100%."
+      </blockquote>
+      <div class="test-author">
+        <div class="test-avatar" aria-hidden="true">D</div>
+        <div>
+          <div class="test-name">Diego M.</div>
+        </div>
+      </div>
+    </article>
+    <article class="test-card reveal reveal-delay-2">
+      <div class="test-stars" aria-label="5 estrelas">★★★★★</div>
+      <blockquote class="test-quote">
+        "Faço meus bioestimuladores aqui todos os anos. A carta de serviços é tão completa que eu resolvo tudo no mesmo lugar: da limpeza de pele ao laser."
+      </blockquote>
+      <div class="test-author">
+        <div class="test-avatar" aria-hidden="true">V</div>
+        <div>
+          <div class="test-name">Vanessa C.</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <div class="contact-info-eyebrow reveal">
+        <span class="section-tag">Fale Conosco</span>
+      </div>
+      <div class="gold-divider reveal" aria-hidden="true"></div>
+      <h2 class="contact-title reveal reveal-delay-1" id="contact-title">
+        Sua <em>transformação</em><br>começa aqui.
+      </h2>
+      <p class="contact-body reveal reveal-delay-2">
+        Agende sua avaliação personalizada com a Dra. Sofia Laurent. A consulta é o ponto de partida para um protocolo desenvolvido exclusivamente para você.
+      </p>
+      <div class="contact-items reveal reveal-delay-3">
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">📍</div>
+          <div>
+            <div class="contact-item-label">Endereço</div>
+            <div class="contact-item-value">Av. Carlos Borges, 2000 — Complexo Corporate<br>Maringá — PR · CEP 87060-000</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">📱</div>
+          <div>
+            <div class="contact-item-label">WhatsApp</div>
+            <div class="contact-item-value">(44) 97777-3333</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">✉️</div>
+          <div>
+            <div class="contact-item-label">E-mail</div>
+            <div class="contact-item-value">agendamento@aurumclinicficticia.com.br</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon" aria-hidden="true">📸</div>
+          <div>
+            <div class="contact-item-label">Instagram</div>
+            <div class="contact-item-value">@aurumclinic.ficticia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right reveal reveal-delay-2">
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="name">Nome Completo</label>
+            <input class="form-control" type="text" id="name" name="name" placeholder="Seu nome" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">WhatsApp</label>
+            <input class="form-control" type="tel" id="phone" name="phone" placeholder="(44) 99999-9999" autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">E-mail</label>
+          <input class="form-control" type="email" id="email" name="email" placeholder="seu@email.com" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="service">Tratamento de Interesse</label>
+          <select class="form-control" id="service" name="service">
+            <option value="">Selecione uma categoria</option>
+            <option>Injetáveis e Harmonização Facial</option>
+            <option>Tecnologias e Lasers</option>
+            <option>Estética Clássica e Qualidade de Pele</option>
+            <option>Remodelamento Corporal</option>
+            <option>Tricologia e Terapias Capilares</option>
+            <option>Não sei — quero uma avaliação completa</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Mensagem (opcional)</label>
+          <textarea class="form-control" id="message" name="message" rows="3" placeholder="Conte um pouco sobre seus objetivos..."></textarea>
+        </div>
+        <div class="form-submit">
+          <button type="submit" class="btn-primary"><span>Solicitar Avaliação</span></button>
+          <span class="form-note">Retornamos em até 24h</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo" aria-label="Aurum Clinic">
+      <div class="logo-mark">
+        <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="19" cy="19" r="18" stroke="#C9A84C" stroke-width="0.8"/>
+          <circle cx="19" cy="19" r="12" stroke="#C9A84C" stroke-width="0.4" opacity="0.5"/>
+          <path d="M19 7 L19 19 L31 19" stroke="#C9A84C" stroke-width="0.7" opacity="0.7"/>
+          <path d="M19 19 Q19 13 13 13 Q13 19 19 19" stroke="#C9A84C" stroke-width="0.6" fill="none" opacity="0.6"/>
+          <circle cx="19" cy="19" r="1.5" fill="#C9A84C" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">Aurum</span>
+        <span class="logo-sub">Clinic</span>
+      </div>
+    </a>
+    <nav class="footer-links" aria-label="Links do rodapé">
+      <a href="#about">A Clínica</a>
+      <a href="#services">Tratamentos</a>
+      <a href="#testimonials">Depoimentos</a>
+      <a href="#contact">Contato</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Aurum Clinic Estética Avançada · CNPJ 88.999.000/0001-11 · Maringá — PR</p>
+    <p class="footer-copy">Responsável técnica: Dra. Sofia Laurent · CRM/CFM fictício para fins de portfólio</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5544977773333" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
+  <div class="whatsapp-btn">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </div>
+</a>
+
+<script>
+  // ─── NAV SCROLL ───
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ─── HAMBURGER / MOBILE MENU ───
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  // ─── TABS ───
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+      tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      tabPanels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      document.getElementById('tab-' + target).classList.add('active');
+    });
+  });
+
+  // ─── REVEAL ON SCROLL ───
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // ─── COUNTER ANIMATION ───
+  const counters = document.querySelectorAll('[data-target]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      const duration = 1800;
+      const start = performance.now();
+      const update = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+        el.textContent = target >= 1000 ? current.toLocaleString('pt-BR') + '+' : current + (target === 98 ? '%' : target === 5 ? '+' : '+');
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+      counterObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterObserver.observe(el));
+
+  // ─── FORM ───
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const msg = document.getElementById('message').value.trim();
+    const text = encodeURIComponent(
+      `Olá! Gostaria de agendar uma avaliação na Aurum Clinic.\n\nNome: ${name}\nTratamento de interesse: ${service || 'Não especificado'}${msg ? '\n\nMensagem: ' + msg : ''}`
+    );
+    window.open(`https://wa.me/5544977773333?text=${text}`, '_blank');
+  });
+</script>
+</body>
+</html>
