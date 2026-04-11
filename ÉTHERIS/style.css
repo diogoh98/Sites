@@ -1,0 +1,780 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  --bg: #E5D3C2;
+  --olive: #556B2F;
+  --brown: #3E2723;
+  --line: rgba(62,39,35,0.15);
+  --gold: #B8960C;
+  --overlay: rgba(229,211,194,0.75);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--brown);
+  scroll-behavior: auto; /* Handled softly */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  transition: background 0.4s ease, color 0.4s ease, opacity 0.4s ease;
+}
+
+/* Typography Base */
+h1, h2, h3, h4, h5, h6, .cormorant {
+  font-family: 'Cormorant Garamond', serif;
+}
+p, span, div, .eb-garamond {
+  font-family: 'EB Garamond', serif;
+}
+
+.title-large {
+  font-size: clamp(64px, 9vw, 130px);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.text-body {
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+}
+
+.italic {
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* Skeleton Loaders */
+.skeleton {
+  background-color: rgba(62, 39, 35, 0.1);
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+/* Page Transition Overlay */
+#page-transition {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 1; /* Starts hidden */
+  transition: opacity 0.6s ease;
+}
+
+/* Grain Canvas */
+#grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: overlay;
+  opacity: 0.045;
+}
+
+/* Hidden elements for Intersection Observer */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 24px 10vw;
+  background: rgba(229, 211, 194, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-logo-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 20px;
+  color: var(--brown);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.nav-subtitle {
+  font-family: 'EB Garamond', serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--olive);
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.nav-links a {
+  font-family: 'EB Garamond', serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--brown);
+  text-transform: uppercase;
+}
+.nav-links a:hover {
+  color: var(--olive);
+}
+.nav-cta {
+  padding: 12px 24px;
+  border: 1px solid var(--brown);
+  color: var(--brown);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.nav-cta:hover {
+  background: var(--brown);
+  color: var(--bg);
+}
+
+/* Mobile Adjustments global */
+@media (max-width: 1024px) {
+  .navbar { padding: 24px 6vw; }
+}
+@media (max-width: 768px) {
+  .nav-links.desktop-only { display: none; }
+  .title-large { font-size: clamp(48px, 12vw, 80px); }
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 10vw;
+}
+.hero-bg-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%; /* For parallax */
+  z-index: 1;
+}
+.hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  z-index: 2;
+}
+.hero-content {
+  position: relative;
+  z-index: 3;
+  margin-top: 5vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.line-gold {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 32px;
+}
+.hero-label {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: var(--olive);
+  margin-bottom: 24px;
+}
+.hero-title {
+  color: var(--brown);
+  margin-bottom: 24px;
+}
+.hero-subtitle {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--brown);
+  opacity: 0.7;
+  max-width: 600px;
+  margin-top: 24px;
+  margin-bottom: 40px;
+}
+.hero-cta {
+  border-bottom: 1px solid var(--brown);
+  color: var(--brown);
+  font-family: 'EB Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  padding-bottom: 4px;
+  text-transform: uppercase;
+}
+.hero-cta:hover {
+  opacity: 0.7;
+}
+
+/* Editorial Separator */
+.editorial-separator {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  text-align: center;
+}
+.editorial-separator span {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--brown);
+}
+
+/* Rituais Section */
+.rituals-section {
+  padding: 140px 10vw;
+}
+.rituals-header {
+  margin-bottom: 80px;
+}
+.rituals-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 72px;
+  letter-spacing: 0.1em;
+  color: var(--brown);
+  text-transform: uppercase;
+}
+.rituals-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 24px;
+  color: var(--brown);
+  margin-top: 16px;
+  margin-bottom: 40px;
+}
+.rituals-line {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  margin-bottom: 40px;
+}
+
+.ritual-item {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 40px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+.ritual-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--olive);
+  margin-bottom: 12px;
+}
+.ritual-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 42px;
+  color: var(--brown);
+  margin-bottom: 16px;
+}
+.ritual-desc-short {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--brown);
+  margin-bottom: 16px;
+}
+.ritual-desc-long {
+  opacity: 0.75;
+  max-width: 520px;
+  margin-bottom: 24px;
+  color: var(--brown);
+}
+.ritual-link {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--olive);
+}
+.ritual-link:hover {
+  text-decoration: underline;
+}
+
+/* Ambiente */
+.ambiente-section {
+  position: relative;
+  width: 100%;
+  height: 85vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 10vw;
+}
+.ambiente-bg-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%;
+  z-index: 1;
+}
+.ambiente-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ambiente-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(62,39,35,0.35);
+  z-index: 2;
+}
+.ambiente-content {
+  position: relative;
+  z-index: 3;
+  color: white;
+  max-width: 800px;
+}
+.ambiente-label {
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--bg); /* Adapting to light for contrast */
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.ambiente-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(48px, 6vw, 76px);
+  margin-bottom: 32px;
+  line-height: 1.1;
+  color: white;
+}
+.ambiente-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 18px;
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+/* Filosofia */
+.filosofia-section {
+  padding: 140px 10vw;
+  display: grid;
+  grid-template-columns: 61% 35%;
+  gap: 4%;
+  align-items: center;
+}
+.filosofia-text {
+  padding-right: 40px;
+}
+.filosofia-label {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: var(--olive);
+  margin-bottom: 24px;
+  display: block;
+}
+.filosofia-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(42px, 5vw, 60px);
+  line-height: 1.1;
+  color: var(--brown);
+  margin-bottom: 32px;
+}
+.filosofia-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 40px;
+}
+.filosofia-desc {
+  margin-bottom: 40px;
+}
+.filosofia-sign {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 32px;
+  color: var(--brown);
+}
+.filosofia-role {
+  font-family: 'EB Garamond', serif;
+  font-size: 11px;
+  color: var(--olive);
+  letter-spacing: 0.1em;
+  margin-top: 8px;
+  display: block;
+}
+.filosofia-img-container {
+  width: 100%;
+  aspect-ratio: 3/4;
+}
+.filosofia-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Imersão Botânica */
+.botanica-section {
+  width: 100%;
+  height: 60vh;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.botanica-bg-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%;
+  z-index: 1;
+}
+.botanica-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Depoimentos */
+.depoimentos-section {
+  background: #EDE0D4;
+  padding: 120px 10vw;
+}
+.depoimentos-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 56px;
+  text-align: center;
+  color: var(--brown);
+  margin-bottom: 80px;
+}
+.depoimentos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.depoimento-card {
+  position: relative;
+}
+.quote-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px;
+  line-height: 0;
+  color: var(--gold);
+  opacity: 0.2;
+  position: absolute;
+  top: 20px;
+  left: -20px;
+}
+.depoimento-text {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--brown);
+  position: relative;
+  z-index: 2;
+  margin-bottom: 24px;
+}
+.depoimento-central .depoimento-text {
+  font-size: 22px;
+}
+.depoimento-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--brown);
+}
+.depoimento-ritual {
+  font-family: 'EB Garamond', serif;
+  font-size: 12px;
+  color: var(--olive);
+  margin-top: 4px;
+}
+
+/* CTA Central */
+.cta-section {
+  background: var(--brown);
+  padding: 140px 10vw;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cta-main-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(48px, 6vw, 72px);
+  color: white;
+  margin: 32px 0;
+}
+.cta-subtitle {
+  color: white;
+  opacity: 0.7;
+  margin-bottom: 48px;
+}
+.cta-button {
+  padding: 16px 40px;
+  border: 1px solid rgba(229,211,194,0.5);
+  color: var(--bg);
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  margin-bottom: 32px;
+}
+.cta-button:hover {
+  background: var(--bg);
+  color: var(--brown);
+}
+
+/* Contato */
+.contato-section {
+  padding: 120px 10vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+.contato-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 48px;
+  color: var(--brown);
+  margin-bottom: 40px;
+}
+.contato-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+.form-group label {
+  font-family: 'EB Garamond', serif;
+  font-size: 11px;
+  color: var(--olive);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 8px 0;
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  color: var(--brown);
+  outline: none;
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.btn-submit {
+  background: var(--olive);
+  color: white;
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  padding: 16px;
+  margin-top: 16px;
+}
+.btn-submit:hover {
+  opacity: 0.8;
+}
+
+.contato-info {
+  display: flex;
+  flex-direction: column;
+}
+.map-container {
+  width: 100%;
+  height: 240px;
+  margin-bottom: 40px;
+  background: #dcd0c4;
+}
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: sepia(40%) saturate(0.6);
+}
+.info-address {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--brown);
+  margin-bottom: 24px;
+}
+.info-detail {
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+.info-detail.italic {
+  font-style: italic;
+}
+
+/* Footer */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: 60px 10vw 40px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 24px;
+  letter-spacing: 0.3em;
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+.footer-slogan {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--brown);
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.footer-links a {
+  font-family: 'EB Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+}
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  text-align: center;
+}
+.footer-copy {
+  font-family: 'EB Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.5;
+}
+
+/* WhatsApp Float Button */
+.whatsapp-float {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  background: var(--olive);
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9900;
+  box-shadow: 4px 4px 0 rgba(62,39,35,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.whatsapp-float:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(62,39,35,0.3);
+}
+.whatsapp-float svg {
+  width: 28px;
+  height: 28px;
+  fill: white;
+}
+
+/* Mobile responsive fixes */
+@media (max-width: 768px) {
+  .filosofia-section, .depoimentos-grid, .contato-section, .footer-top {
+    grid-template-columns: 1fr;
+  }
+  .filosofia-section, .rituals-section, .ambiente-section, .botanica-section, .depoimentos-section, .cta-section, .contato-section {
+    padding: 80px 6vw;
+  }
+  .depoimentos-grid { gap: 60px; }
+  .whatsapp-float { bottom: 20px; right: 20px; }
+}
